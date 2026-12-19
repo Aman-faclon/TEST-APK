@@ -1,0 +1,4 @@
+Android AI App Firewall MVP 0.1.0
+Generated Kotlin/Compose project scaffold.
+Important: VPN TUN currently observes but does not forward packets; do not use as a daily firewall.
+Per-app blocking is not implemented on stock non-root Android.
