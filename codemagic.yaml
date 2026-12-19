@@ -1,0 +1,26 @@
+
+workflows:
+  android-ai-firewall:
+    name: Android AI Firewall - Debug APK
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Configure Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+
+      - name: Make Gradle executable
+        script: |
+          chmod +x gradlew
+
+      - name: Build debug APK
+        script: |
+          ./gradlew clean assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+      - app/build/outputs/mapping/**/*.txt
